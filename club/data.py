@@ -61,7 +61,7 @@ ACTIVITIES = [
 
 # Photo behind the calendar. Until home/tabletalk.jpg exists, the drawing is used.
 CALENDAR_PHOTO = "home/tabletalk.png"
-# CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk-placeholder.svg"
+CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk-placeholder.svg"
 
 # Everything in events/data.py appears on the calendar by itself. List here only
 # the dates that have no event page, such as TableTalk sessions and deadlines.
