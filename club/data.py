@@ -60,8 +60,8 @@ ACTIVITIES = [
 # --- Home: calendar ---------------------------------------------------------
 
 # Photo behind the calendar. Until home/tabletalk.jpg exists, the drawing is used.
-CALENDAR_PHOTO = "home/tabletalk.jpg"
-CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk-placeholder.svg"
+CALENDAR_PHOTO = "home/tabletalk.png"
+# CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk-placeholder.svg"
 
 # Everything in events/data.py appears on the calendar by itself. List here only
 # the dates that have no event page, such as TableTalk sessions and deadlines.
@@ -129,8 +129,8 @@ WRITERS = [
     _writer("Leo Tolstoy", "leo-tolstoy"),
     # Harari and Rumi are listed a second time in the brief. Delete these two
     # lines to show each writer once.
-    _writer("Yuval Noah Harari", "yuval-noah-harari"),
-    _writer("Rumi", "rumi"),
+    # _writer("Yuval Noah Harari", "yuval-noah-harari"),
+    # _writer("Rumi", "rumi"),
     _writer("George Orwell", "george-orwell"),
     _writer("Ahmad Faraz", "ahmad-faraz"),
     _writer("Qurratulain Hyder", "qurratulain-hyder"),
