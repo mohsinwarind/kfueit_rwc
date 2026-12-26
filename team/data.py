@@ -4,9 +4,9 @@ here (portrait shape, about 4:5). Until it exists a placeholder is shown.
 """
 
 FACULTY_ADVISOR = {
-    "name": "Anwar Farooq",
-    "position": "Faculty Advisor",
-    "note": "Director IHA",
+    "name": "Dr. Muhammad Anwar Farooq",
+    "position": "Advisor",
+    "note": "Dr. Muhammad Anwar Farooq is the Director of IHA and the founding advisor of KRWC, where he is illuminating young minds with literature and striving to develop their quest for reading and writing. His research interests include, but are not limited to, South Asian Studies, Colonial Studies, and Orientalism. Along with that, he has been conducting table talks on different books, writing blogs for multiple national-level newspapers, and hosting literary events such as book fairs at KFUEIT.",
     "photo": "team/anwar-farooq.jpg",
 }
 
@@ -26,7 +26,9 @@ CO_ADVISORS = [
 ]
 
 CABINET = [
-    {"name": "M. Mohsin", "position": "President", "photo": "team/m-mohsin.jpg"},
+    {"name": "M. Mohsin", 
+     "position": "President", 
+     "photo": "team/Mohsin.png"},
     {
         "name": "Hashsham Ali Ahmed",
         "position": "Vice President (Male)",
@@ -50,7 +52,7 @@ CABINET = [
     {
         "name": "Habiba Shahid",
         "position": "Assistant Secretary (Female)",
-        "photo": "team/habiba-shahid.jpg",
+        "photo": "team/Habiba.png",
     },
     {
         "name": "Hamna Haq Nawaz",

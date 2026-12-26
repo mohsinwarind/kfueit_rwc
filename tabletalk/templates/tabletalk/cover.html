@@ -4,5 +4,5 @@
 {% else %}<span class="cover cover--drawn cover--{% if number|divisibleby:5 %}a{% elif number|add:-1|divisibleby:5 %}b{% elif number|add:-2|divisibleby:5 %}c{% elif number|add:-3|divisibleby:5 %}d{% else %}e{% endif %}" lang="{{ book.language }}"{% if book.language == "ur" %} dir="rtl"{% endif %}>
   <span class="cover__title">{{ book.title }}</span>
   <span class="cover__author">{{ book.author }}</span>
-  {% if book.placeholder %}<span class="cover__sample" lang="en" dir="ltr">Sample</span>{% endif %}
+  {% if book.placeholder %}<span class="cover__sample" lang="en" dir="ltr"></span>{% endif %}
 </span>{% endif %}

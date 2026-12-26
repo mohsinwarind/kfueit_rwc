@@ -13,7 +13,7 @@ SITE = {
     "club_logo": "logos/club.png",
     "university_logo": "logos/university.png",
     # Placeholder links: put the club's real pages here.
-    "instagram": "https://www.instagram.com/your-club-page",
+    "instagram": "https://www.instagram.com/kfueit_rwc",
     "facebook": "https://www.facebook.com/your-club-page",
 }
 
@@ -51,7 +51,7 @@ ACTIVITIES = [
     },
     {
         "title": "Events",
-        "text": "Readings, talks and evenings on campus, with photographs from each.",
+        "text": "Readings, talks , liteerary competition and much more.",
         "url_name": "events:index",
         "image": "home/activity-events.svg",
     },
@@ -61,7 +61,8 @@ ACTIVITIES = [
 
 # Photo behind the calendar. Until home/tabletalk.jpg exists, the drawing is used.
 CALENDAR_PHOTO = "home/tabletalk.png"
-CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk-placeholder.svg"
+# CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk-placeholder.svg"
+CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk.png"
 
 # Everything in events/data.py appears on the calendar by itself. List here only
 # the dates that have no event page, such as TableTalk sessions and deadlines.
@@ -73,7 +74,7 @@ CALENDAR = [
         "kind": "TableTalk",
         "title": "Placeholder TableTalk: year-end session",
         "venue": "Venue to be announced",
-        "text": "Sample entry. Replace it in club/data.py.",
+        "text": "It's a sample entry for now.",
     },
     {
         "date": date(2027, 1, 13),
@@ -81,7 +82,7 @@ CALENDAR = [
         "kind": "TableTalk",
         "title": "Placeholder TableTalk: first book of the year",
         "venue": "Venue to be announced",
-        "text": "Sample entry. Replace it in club/data.py.",
+        "text": "It's a sample entry for now..",
     },
     {
         "date": date(2027, 1, 20),
@@ -89,7 +90,7 @@ CALENDAR = [
         "kind": "Publication",
         "title": "Placeholder deadline for submissions",
         "venue": "",
-        "text": "Sample entry. Replace it in club/data.py.",
+        "text": "It's a sample entry for now.",
     },
     {
         "date": date(2027, 2, 10),
@@ -97,7 +98,7 @@ CALENDAR = [
         "kind": "TableTalk",
         "title": "Placeholder TableTalk: February book",
         "venue": "Venue to be announced",
-        "text": "Sample entry. Replace it in club/data.py.",
+        "text": "It's a sample entry for now..",
     },
 ]
 
