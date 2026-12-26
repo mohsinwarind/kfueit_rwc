@@ -1,0 +1,18 @@
+{% load club_media %}
+{% picture member.photo as photo %}
+<figure class="member">
+  <div class="member__photo">
+    {% if tape %}<span class="tape" aria-hidden="true"></span><span class="tape tape--right" aria-hidden="true"></span>{% endif %}
+    {% if photo %}
+      <img src="{{ photo }}" alt="{{ member.name }}" width="240" height="300" loading="lazy">
+    {% else %}
+      {% picture "team/placeholder.svg" as blank %}
+      <img src="{{ blank }}" alt="Photo of {{ member.name }} to be added" width="240" height="300" loading="lazy">
+    {% endif %}
+  </div>
+  <figcaption>
+    <strong>{{ member.name }}</strong>
+    <span class="member__position">{{ member.position }}</span>
+    {% if member.note %}<span class="member__note">{{ member.note }}</span>{% endif %}
+  </figcaption>
+</figure>

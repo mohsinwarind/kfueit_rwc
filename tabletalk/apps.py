@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 
-class TabletalkConfig(AppConfig):
-    name = 'tabletalk'
+class TableTalkConfig(AppConfig):
+    name = "tabletalk"

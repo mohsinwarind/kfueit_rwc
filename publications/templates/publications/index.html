@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Publications | {{ site.name }}{% endblock %}
+{% block description %}Poetry, short stories and blogs in Urdu and English by members of the KFUEIT Readers and Writers Club.{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/publications.css' %}">{% endblock %}
+
+{% block content %}
+<div class="page-head wrap">
+  <h1>Publications</h1>
+  <nav class="contents" aria-label="Sections">
+    <ul>
+      {% for section in sections %}
+        <li><a href="#{{ section.key }}"><span>{{ section.title }}</span><i aria-hidden="true"></i><span>{{ section.posts|length }}<span class="visually-hidden"> published</span></span></a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</div>
+{% for section in sections %}
+<section class="shelfmark wrap" id="{{ section.key }}" aria-labelledby="{{ section.key }}-title">
+  <h2 id="{{ section.key }}-title">{{ section.title }}</h2>
+  {% if section.posts %}
+    <ul class="shelfmark__cards">
+      {% for post in section.posts %}<li class="reveal">{% include "partials/card.html" %}</li>{% endfor %}
+    </ul>
+  {% else %}
+    <p>Nothing is published here yet.</p>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static club_media %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'js/calendar.js' %}" defer></script>{% endblock %}
+
+{% block content %}
+<section class="hero wrap" aria-labelledby="club-name">
+  <div class="hero__book sheet">
+    <div class="hero__left">
+      {% picture site.club_logo as logo %}
+      <img class="hero__logo" src="{{ logo }}" alt="Club logo: an open book under a gear" width="406" height="406">
+    </div>
+    <div class="hero__right">
+      <h1 id="club-name">{{ site.name }}</h1>
+      <div class="hero__urdu" lang="ur" dir="rtl">
+        {% for line in intro_urdu %}<p>{{ line }}</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <img class="hero__pen" src="{% static 'images/home/pen.svg' %}" alt="" width="420" height="60">
+</section>
+
+<section class="activities wrap" aria-labelledby="activities-title">
+  <h2 id="activities-title">What we do</h2>
+  <ul class="activities__list">
+    {% for item in activities %}
+      {% picture item.image as art %}
+      <li class="reveal">
+        <article class="activity sheet">
+          <span class="tape" aria-hidden="true"></span>
+          {% if art %}<img src="{{ art }}" alt="" width="320" height="200" loading="lazy">{% endif %}
+          <h3><a href="{% url item.url_name %}">{{ item.title }}</a></h3>
+          <p>{{ item.text }}</p>
+        </article>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="upcoming" aria-labelledby="upcoming-title">
+  {% picture calendar_photo calendar_placeholder as photo %}
+  <img class="upcoming__photo" src="{{ photo }}" alt="" loading="lazy">
+  <div class="upcoming__inner wrap">
+    <h2 id="upcoming-title">Upcoming</h2>
+    <div class="calendar" id="calendar" hidden>
+      <div class="calendar__bar">
+        <button type="button" data-step="-1" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+        <h3 id="calendar-month" aria-live="polite"></h3>
+        <button type="button" data-step="1" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <table aria-labelledby="calendar-month">
+        <thead>
+          <tr>
+            <th scope="col"><abbr title="Monday">Mon</abbr></th>
+            <th scope="col"><abbr title="Tuesday">Tue</abbr></th>
+            <th scope="col"><abbr title="Wednesday">Wed</abbr></th>
+            <th scope="col"><abbr title="Thursday">Thu</abbr></th>
+            <th scope="col"><abbr title="Friday">Fri</abbr></th>
+            <th scope="col"><abbr title="Saturday">Sat</abbr></th>
+            <th scope="col"><abbr title="Sunday">Sun</abbr></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="calendar__details" aria-live="polite"></div>
+    </div>
+    <div class="agenda">
+      {% if upcoming %}
+        <ol>
+          {% for item in upcoming %}
+            <li data-date="{{ item.date|date:'Y-m-d' }}">
+              <time datetime="{{ item.date|date:'Y-m-d' }}"><b>{{ item.date|date:"j" }}</b> {{ item.date|date:"M Y" }}</time>
+              <div>
+                <h3>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+                <p>{{ item.kind }}{% if item.time %}, {{ item.time }}{% endif %}{% if item.venue %}<br>{{ item.venue }}{% endif %}</p>
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p>No dates are set at the moment. New ones will be listed here.</p>
+      {% endif %}
+    </div>
+  </div>
+  {{ calendar_data|json_script:"calendar-data" }}
+</section>
+{% endblock %}

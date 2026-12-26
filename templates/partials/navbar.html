@@ -1,0 +1,21 @@
+{% load club_media %}
+<header class="masthead">
+  <div class="masthead__inner wrap">
+    <a class="masthead__home" href="{% url 'club:home' %}">
+      {% picture site.club_logo as logo %}
+      <img src="{{ logo }}" alt="" width="44" height="44">
+      <span>{{ site.name }}</span>
+    </a>
+    <button class="masthead__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="masthead__bars" aria-hidden="true"></span>Menu
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        {% for label, name in nav %}
+          {% url name as href %}
+          <li><a href="{{ href }}"{% if name == current_page %} aria-current="page"{% elif current_section != "club" and name == current_section|add:":index" %} aria-current="true"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

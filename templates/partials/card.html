@@ -1,0 +1,15 @@
+{% comment %}
+A publication card. Needs `post`; the look depends on post.section, the font
+and direction on post.language.
+{% endcomment %}
+<article class="card card--{{ post.section }} sheet">
+  <div class="card__text" lang="{{ post.language }}" dir="{% if post.language == 'ur' %}rtl{% else %}ltr{% endif %}">
+    <h3><a href="{% url 'publications:post' post.slug %}">{{ post.title }}</a></h3>
+    <p class="card__author">{{ post.author }}</p>
+    <p class="card__excerpt">{{ post.excerpt|linebreaksbr }}</p>
+  </div>
+  <p class="card__meta">
+    <time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"j F Y" }}</time>
+    <span>{% if post.language == "ur" %}Urdu{% else %}English{% endif %}</span>
+  </p>
+</article>

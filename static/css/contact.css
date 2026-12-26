@@ -1,0 +1,23 @@
+.letter { max-width: 50rem; margin-inline: auto; padding: 3.25rem clamp(1.4rem, 6vw, 4.5rem) 3rem; }
+/* Airmail edging in the club's two colours */
+.letter::after { content: ""; position: absolute; inset: 8px 8px auto; height: 12px; background: repeating-linear-gradient(-55deg, var(--logo-green) 0 20px, transparent 20px 34px, var(--logo-navy) 34px 54px, transparent 54px 68px); }
+.letter__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.75rem; }
+.letter__to { font: 1.6rem/1.25 var(--display); color: var(--navy); max-width: 20rem; }
+.stamp { flex: none; padding: .8rem; background: var(--paper-aged); rotate: 3deg;
+  --hole: radial-gradient(circle at 50% 50%, #0000 2.6px, #000 3px);
+  mask: radial-gradient(circle, #000 2.7px, #0000 3px) -4px -4px / 8px 8px, linear-gradient(#000, #000) center / calc(100% - 7px) calc(100% - 7px) no-repeat; }
+.stamp img { width: clamp(3rem, 12vw, 4.5rem); }
+
+.field { margin-top: 1.1rem; }
+.field label { display: block; font-style: italic; color: var(--ink-soft); }
+.field :is(input, textarea) { display: block; width: 100%; padding: .35rem .25rem; border: 0; border-bottom: 1px solid var(--ink-soft); background: none; font-size: 1.3rem; }
+.field input { min-height: 3rem; }
+.field textarea { --line: 2.5rem; min-height: calc(var(--line) * 6); padding-block: 0; line-height: var(--line); resize: vertical; background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)) local; }
+.field :is(input, textarea):focus { outline: none; border-bottom-color: var(--green); box-shadow: 0 2px 0 var(--green); }
+.field :is(input, textarea)[aria-invalid="true"] { border-bottom: 2px solid var(--error); }
+.errorlist { margin-top: .3rem; color: var(--error); font-weight: 600; }
+.notice { margin-bottom: 1.5rem; padding: .9rem 1.2rem; border: 1px solid var(--error); border-left-width: 6px; }
+.letter .button { margin-top: 2rem; font-size: 1.25rem; }
+.letter__trap { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
+.letter--sent > * + * { margin-top: 1rem; }
+.letter--sent .tape { margin-top: 0; }

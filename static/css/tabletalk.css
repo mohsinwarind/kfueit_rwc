@@ -1,0 +1,70 @@
+/* The case is one background repeated per row, so a half-filled shelf still
+   runs the full width. */
+.bookcase {
+  --cover: 11.5rem;
+  --plank: 2.3rem;
+  --row: calc(var(--cover) + var(--plank) + 2.6rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr));
+  grid-auto-rows: var(--row);
+  border: solid var(--wood-dark);
+  border-width: .8rem .8rem 0;
+  background: repeating-linear-gradient(var(--green-deep) 0 calc(var(--row) - var(--plank)), var(--wood) calc(var(--row) - var(--plank)) calc(var(--row) - .5rem), var(--wood-dark) calc(var(--row) - .5rem) var(--row));
+}
+.bookcase li { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: var(--plank); }
+.bookcase__tag { position: absolute; bottom: .75rem; padding: 0 .6rem; background: var(--paper); font-size: .9375rem; line-height: 1.35rem; }
+.book { padding: 0; border: 0; background: none; transition: transform .25s ease-out; transform-origin: bottom; }
+.book:hover { transform: translateY(-8px); }
+.book:focus-visible { outline-color: var(--paper); }
+.book .cover { height: var(--cover); }
+.bookcase li:nth-child(3n + 2) .cover { height: calc(var(--cover) * .92); }
+.bookcase li:nth-child(4n + 3) .cover { height: calc(var(--cover) * .96); }
+@media (min-width: 48rem) { .bookcase { --cover: 16rem; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); } }
+
+.cover { display: block; width: auto; aspect-ratio: 2 / 3; object-fit: cover; box-shadow: 3px 0 0 var(--navy-deep); }
+
+/* Drawn covers */
+.cover--drawn { container-type: size; position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--cloth); color: var(--print); text-align: left; }
+.cover--drawn[lang="ur"] { text-align: right; }
+.cover--drawn::before { content: ""; position: absolute; }
+.cover__title, .cover__author, .cover__sample { position: relative; }
+.cover__title { padding: 9cqw 9cqw 0; font: 13cqw/1.05 var(--display); overflow-wrap: normal; }
+.cover__author { padding: 4cqw 9cqw 0; font: italic 9.5cqw/1.1 var(--body); }
+[lang="ur"] .cover__title { padding-top: 5cqw; font: 14cqw/1.95 var(--urdu); }
+[lang="ur"] .cover__author { padding-top: 0; font: 8.5cqw/2.1 var(--urdu); }
+.cover__sample { margin: auto 9cqw 7cqw; font: 8.5cqw/1 var(--body); }
+
+.cover--a { --cloth: var(--paper); --print: var(--navy); }
+.cover--a::before { left: 50%; bottom: -26%; width: 92%; aspect-ratio: 1; margin-left: -46%; border-radius: 50%; background: var(--logo-green); }
+.cover--b { --cloth: var(--logo-navy); --print: var(--paper); }
+.cover--b::before { inset: 4cqw; border: 1px solid currentColor; outline: 1px solid currentColor; outline-offset: -5px; }
+.cover--b .cover__title { padding-inline: 12cqw; padding-top: 11cqw; font-size: 12.5cqw; }
+.cover--b .cover__author { padding-inline: 12cqw; }
+.cover--b .cover__sample { margin-inline: 12cqw; margin-bottom: 11cqw; }
+.cover--c { --cloth: var(--logo-green); --print: var(--navy-deep); }
+.cover--c::before { inset: 62% 0 0; background: repeating-linear-gradient(var(--navy-deep) 0 2px, transparent 2px 9%); }
+.cover--c .cover__sample { padding: 1cqw 3cqw; margin-left: 9cqw; align-self: flex-start; background: var(--logo-green); }
+.cover--d { --cloth: var(--paper-aged); --print: var(--ink); }
+.cover--d::before { inset: 60% 0 0; background: var(--navy); clip-path: polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%); }
+.cover--d .cover__sample { color: var(--paper); }
+.cover--e { --cloth: var(--ink); --print: var(--paper); }
+.cover--e::before { left: 9cqw; right: 9cqw; bottom: 22cqw; height: 34cqw; background: linear-gradient(90deg, var(--logo-green) 0 46%, transparent 46% 54%, var(--wood) 54%); clip-path: polygon(0 0, 50% 24%, 100% 0, 100% 76%, 50% 100%, 0 76%); }
+
+/* The slip that opens for a book */
+.slip { width: min(44rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--edge); background: var(--paper) url("../images/paper/grain.png"); color: var(--ink); overscroll-behavior: contain; }
+.slip::backdrop { background: var(--veil); }
+.slip__inner { display: grid; gap: 1.5rem; padding: clamp(1.5rem, 5vw, 2.75rem); }
+.slip__cover .cover { width: 9rem; height: auto; }
+.slip__text > * + * { margin-top: .9rem; }
+.slip h2 { font-size: clamp(1.9rem, 1.6rem + 1.4vw, 2.6rem); }
+.slip [lang="ur"] h2 { font-size: 2rem; }
+.slip__author { font-style: italic; color: var(--ink-soft); }
+[lang="ur"] .slip__author { font-style: normal; }
+.slip__sample { color: var(--green); font-weight: 600; }
+.slip .button { margin-top: .6rem; }
+@media (min-width: 40rem) { .slip__inner { grid-template-columns: 13rem 1fr; gap: 2.25rem; } .slip__cover .cover { width: 100%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .slip[open] { animation: slip .28s ease-out; }
+  @keyframes slip { from { opacity: 0; transform: translateY(16px); } }
+}
+@media (prefers-reduced-motion: reduce) { .book { transition: none; } }

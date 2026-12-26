@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static club_media %}
+{% block title %}{{ event.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ event.summary }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/events.css' %}">{% endblock %}
+
+{% block content %}
+<article class="wrap event">
+  <p class="event__back"><a href="{% url 'events:index' %}">All events</a></p>
+  <header class="event__head">
+    <h1>{{ event.title }}</h1>
+    <dl>
+      <div><dt>Date</dt><dd><time datetime="{{ event.date|date:'Y-m-d' }}">{{ event.date|date:"l, j F Y" }}</time></dd></div>
+      {% if event.time %}<div><dt>Time</dt><dd>{{ event.time }}</dd></div>{% endif %}
+      <div><dt>Venue</dt><dd>{{ event.venue }}</dd></div>
+    </dl>
+  </header>
+  <div class="event__text">
+    {% include body_template %}
+  </div>
+  {% if event.gallery %}
+  <section class="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Photographs</h2>
+    <ul>
+      {% for photo in event.gallery %}
+        {% picture photo.image "events/placeholder-books.svg" as src %}
+        <li class="reveal">
+          <figure class="print">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="{{ src }}" alt="{{ photo.alt }}" width="400" height="300" loading="lazy">
+            {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+          </figure>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% elif is_past %}
+    <p>No photographs have been added for this event yet.</p>
+  {% endif %}
+</article>
+{% endblock %}
