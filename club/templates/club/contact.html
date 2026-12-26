@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static club_media %}
+{% block title %}Contact | {{ site.name }}{% endblock %}
+{% block description %}Write to the KFUEIT Readers and Writers Club.{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/contact.css' %}">{% endblock %}
+
+{% block content %}
+<div class="page-head wrap">
+  <h1>Write to us</h1>
+</div>
+<div class="wrap letter-desk">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="letter letter--sent sheet" role="status">
+        <span class="tape" aria-hidden="true"></span>
+        <h2>Your letter has been sent</h2>
+        <p>Thank you for writing. We will reply to the email address you gave.</p>
+        <p><a href="{% url 'club:contact' %}">Write another letter</a></p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <form class="letter sheet" method="post" action="{% url 'club:contact' %}" novalidate>
+      {% csrf_token %}
+      <div class="letter__head">
+        <p class="letter__to">To the<br>{{ site.name }}</p>
+        {% picture site.club_logo as logo %}
+        <div class="stamp"><img src="{{ logo }}" alt="" width="72" height="72"></div>
+      </div>
+
+      {% if failed %}
+        <div class="notice" role="alert">
+          <p><strong>Your letter was not sent.</strong> The mail service did not accept it. Everything you wrote is still below, so please try again in a few minutes.</p>
+        </div>
+      {% elif form.errors %}
+        <div class="notice" role="alert">
+          <p><strong>The letter is not ready to send.</strong> Please check the lines marked below.</p>
+        </div>
+      {% endif %}
+
+      <div class="field">
+        <label for="{{ form.name.id_for_label }}">Name</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+      </div>
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">Email</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+      </div>
+      <div class="field">
+        <label for="{{ form.subject.id_for_label }}">Subject</label>
+        {{ form.subject }}
+        {{ form.subject.errors }}
+      </div>
+      <div class="field field--message">
+        <label for="{{ form.message.id_for_label }}">Message</label>
+        {{ form.message }}
+        {{ form.message.errors }}
+      </div>
+      <div class="letter__trap" aria-hidden="true">
+        <label for="id_website">Leave this empty</label>
+        <input type="text" name="website" id="id_website" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="button" type="submit">Send letter</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/contact.js' %}" defer></script>{% endblock %}

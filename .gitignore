@@ -1,2 +1,9 @@
-venv
+venv/
+.venv/
 .env
+__pycache__/
+*.pyc
+staticfiles/
+db.sqlite3
+.vercel/
+.DS_Store

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Events | {{ site.name }}{% endblock %}
+{% block description %}Upcoming and past events of the KFUEIT Readers and Writers Club.{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/events.css' %}">{% endblock %}
+
+{% block content %}
+<div class="page-head wrap">
+  <h1>Events</h1>
+</div>
+<section class="tickets wrap" aria-labelledby="upcoming-title">
+  <h2 id="upcoming-title">Upcoming</h2>
+  {% if upcoming %}
+    <ul>{% for event in upcoming %}<li class="reveal">{% include "events/ticket.html" %}</li>{% endfor %}</ul>
+  {% else %}
+    <p>No events are planned at the moment.</p>
+  {% endif %}
+</section>
+{% if past %}
+<section class="tickets tickets--past wrap" aria-labelledby="past-title">
+  <h2 id="past-title">Past</h2>
+  <ul>{% for event in past %}<li class="reveal">{% include "events/ticket.html" %}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

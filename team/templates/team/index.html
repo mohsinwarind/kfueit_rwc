@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Team | {{ site.name }}{% endblock %}
+{% block description %}The advisors and cabinet of the KFUEIT Readers and Writers Club.{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/team.css' %}">{% endblock %}
+
+{% block content %}
+<div class="page-head wrap">
+  <h1>Team</h1>
+</div>
+<div class="wrap team">
+  <section class="advisor" aria-label="Faculty Advisor">
+    {% include "team/member.html" with member=advisor tape=True %}
+  </section>
+  <section class="co-advisors" aria-labelledby="co-advisors-title">
+    <h2 id="co-advisors-title">Co-Advisors</h2>
+    <ul>
+      {% for member in co_advisors %}<li class="reveal">{% include "team/member.html" with tape=False %}</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="cabinet" aria-labelledby="cabinet-title">
+    <h2 id="cabinet-title">Cabinet</h2>
+    <ul>
+      {% for member in cabinet %}<li class="reveal">{% include "team/member.html" with tape=False %}</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

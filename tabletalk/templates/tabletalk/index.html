@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}TableTalks | {{ site.name }}{% endblock %}
+{% block description %}The books discussed so far at the TableTalks of the KFUEIT Readers and Writers Club.{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/tabletalk.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'js/tabletalk.js' %}" defer></script>{% endblock %}
+
+{% block content %}
+<div class="page-head wrap">
+  <h1>TableTalks</h1>
+  <p>The books we have sat down with so far. Choose one to see when it was discussed.</p>
+</div>
+<div class="wrap">
+  <ul class="bookcase">
+    {% for book in books %}
+      <li>
+        <button type="button" class="book" data-dialog="book-{{ forloop.counter }}" aria-haspopup="dialog">
+          {% include "tabletalk/cover.html" with number=forloop.counter0 %}
+          <span class="visually-hidden">Open details</span>
+        </button>
+        <span class="bookcase__tag" aria-hidden="true">{{ book.date|date:"M Y" }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% for book in books %}
+<dialog class="slip" id="book-{{ forloop.counter }}" aria-labelledby="book-{{ forloop.counter }}-title">
+  <div class="slip__inner">
+    <div class="slip__cover" aria-hidden="true">{% include "tabletalk/cover.html" with number=forloop.counter0 %}</div>
+    <div class="slip__text">
+      <div lang="{{ book.language }}"{% if book.language == "ur" %} dir="rtl"{% endif %}>
+        <h2 id="book-{{ forloop.counter }}-title">{{ book.title }}</h2>
+        <p class="slip__author">{{ book.author }}</p>
+      </div>
+      <p>Discussed on <time datetime="{{ book.date|date:'Y-m-d' }}">{{ book.date|date:"j F Y" }}</time></p>
+      <p>{{ book.note }}</p>
+      {% if book.placeholder %}<p class="slip__sample">Sample book</p>{% endif %}
+      <form method="dialog"><button class="button">Close</button></form>
+    </div>
+  </div>
+</dialog>
+{% endfor %}
+<noscript><style>.slip{display:block;position:static;margin:1rem auto}.slip form{display:none}</style></noscript>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ site.name }}{% endblock %}
+{% block content %}
+<div class="page-head wrap">
+  <h1>This page is missing</h1>
+  <p>The address may be mistyped, or the page may have moved.</p>
+  <p><a class="button" href="{% url 'club:home' %}">Go to the home page</a></p>
+</div>
+{% endblock %}

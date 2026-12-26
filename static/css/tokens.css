@@ -1,0 +1,58 @@
+/* Every colour, font and shared measure on the site is set here. */
+
+@font-face { font-family: "IM Fell Double Pica"; src: url("../fonts/fell.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell Double Pica"; src: url("../fonts/fell-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Alegreya"; src: url("../fonts/alegreya.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: "Alegreya"; src: url("../fonts/alegreya-ext.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
+@font-face { font-family: "Alegreya"; src: url("../fonts/alegreya-italic.woff2") format("woff2"); font-style: italic; font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("../fonts/nastaliq.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+
+:root {
+  /* Sampled from the club logo */
+  --logo-green: #0cb04d;
+  --logo-navy: #16397f;
+
+  /* The same two, mixed with ink so they can carry text */
+  --green: #0a6b35;
+  --green-deep: #084a28;
+  --navy: #142b5c;
+  --navy-deep: #0e1f45;
+
+  /* Paper and ink */
+  --desk: #f1e8d3;
+  --paper: #fcf7ea;
+  --paper-aged: #e6dabc;
+  --rule: #b7a987;
+  --edge: #cbbd9a;
+  --ink: #1a2036;
+  --ink-soft: #4a5068;
+  --tape: #dccf9fc4;
+  --wood: #b89a68;
+  --wood-dark: #8a6f45;
+  --veil: #0e1f45d9;       /* laid over the calendar photo */
+  --veil-line: #fcf7ea4d;
+  --error: #7a4a00;
+  --shade: #1a203629;
+
+  --display: "IM Fell Double Pica", "Noto Nastaliq Urdu", Georgia, serif;
+  --body: "Alegreya", "Noto Nastaliq Urdu", Georgia, serif;
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+
+  --page: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+/* Lamp off: used by the reading pages only */
+[data-theme="dark"] {
+  --desk: #10141f;
+  --paper: #191f2e;
+  --paper-aged: #131826;
+  --rule: #4c546b;
+  --edge: #2b3347;
+  --ink: #e9e0cb;
+  --ink-soft: #b0ab9d;
+  --green: #5fc98a;
+  --navy: #c3cfec;
+  --shade: #00000059;
+}

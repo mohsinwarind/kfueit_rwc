@@ -1,0 +1,12 @@
+<article class="ticket">
+  <time class="ticket__stub" datetime="{{ event.date|date:'Y-m-d' }}">
+    <b>{{ event.date|date:"j" }}</b>
+    <span>{{ event.date|date:"F" }}</span>
+    <span>{{ event.date|date:"Y" }}</span>
+  </time>
+  <div class="ticket__body">
+    <h3><a href="{% url 'events:detail' event.slug %}">{{ event.title }}</a></h3>
+    <p>{{ event.summary }}</p>
+    <p class="ticket__place">{{ event.date|date:"l" }}{% if event.time %}, {{ event.time }}{% endif %}<br>{{ event.venue }}</p>
+  </div>
+</article>

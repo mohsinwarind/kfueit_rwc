@@ -1,0 +1,36 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title }} | {{ site.name }}</title>
+  <meta name="description" content="{{ post.excerpt }}">
+  <link rel="icon" type="image/png" href="{% static 'images/logos/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/reading.css' %}">
+  <script src="{% static 'js/reading.js' %}"></script>
+</head>
+<body class="reading">
+  <header class="reading__bar">
+    <a href="{% url 'publications:index' %}#{{ post.section }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+      Publications
+    </a>
+    <button type="button" id="theme-switch" hidden>Dark</button>
+  </header>
+  <main>
+    <article class="leaf leaf--{{ post.section }}" lang="{{ post.language }}" dir="{% if post.language == 'ur' %}rtl{% else %}ltr{% endif %}">
+      <header class="leaf__head">
+        <h1>{{ post.title }}</h1>
+        <p class="leaf__author">{{ post.author }}</p>
+        <p class="leaf__date" lang="en" dir="ltr"><time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"j F Y" }}</time></p>
+      </header>
+      <div class="leaf__body">
+        {% include body_template %}
+      </div>
+      <svg class="leaf__end" viewBox="0 0 60 26" aria-hidden="true"><path d="M2 3q16-4 28 6 12-10 28-6v17q-16-4-28 5Q18 16 2 20zM30 9v16"/></svg>
+    </article>
+  </main>
+</body>
+</html>
