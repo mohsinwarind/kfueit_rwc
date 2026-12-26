@@ -12,7 +12,7 @@ FACULTY_ADVISOR = {
 
 CO_ADVISORS = [
     {
-        "name": "Fizan ul Hassan",
+        "name": "Faizan ul Hassan",
         "position": "Co-Advisor",
         "note": "Lecturer",
         "photo": "team/fizan-ul-hassan.jpg",
