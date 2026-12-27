@@ -7,7 +7,7 @@ FACULTY_ADVISOR = {
     "name": "Dr. Muhammad Anwar Farooq",
     "position": "Advisor",
     "note": "Dr. Muhammad Anwar Farooq is the Director of IHA and the founding advisor of KRWC, where he is illuminating young minds with literature and striving to develop their quest for reading and writing. His research interests include, but are not limited to, South Asian Studies, Colonial Studies, and Orientalism. Along with that, he has been conducting table talks on different books, writing blogs for multiple national-level newspapers, and hosting literary events such as book fairs at KFUEIT.",
-    "photo": "team/anwar-farooq.jpg",
+    "photo": "team/Anwar.png",
 }
 
 CO_ADVISORS = [
@@ -15,13 +15,13 @@ CO_ADVISORS = [
         "name": "Faizan ul Hassan",
         "position": "Co-Advisor",
         "note": "Lecturer",
-        "photo": "team/fizan-ul-hassan.jpg",
+        "photo": "team/Faizan.png",
     },
     {
-        "name": "Dua Rana",
+        "name": "Dua Naeem",
         "position": "Co-Advisor",
         "note": "",
-        "photo": "team/dua-rana.jpg",
+        "photo": "team/Dua.png",
     },
 ]
 
