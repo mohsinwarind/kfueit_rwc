@@ -90,9 +90,9 @@ BOOKS = [
         "title": "Sapiens",
         "author": "Yuval Noah Harari",
         "date": date(2026, 5, 20),
-        "note": NOTE,
-        "cover": "books/sapiens.jpg",
+        "note": "A Brief History of HumanKind",
+        "cover": "books/Sapiens.webp",
         "language": "en",
-        "placeholder": True,
+        # "placeholder": True,
     },
 ]

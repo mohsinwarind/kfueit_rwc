@@ -72,4 +72,13 @@ POSTS = [
         "language": "en",
         "excerpt": "A pretend post about nothing in particular, here to show how a real one will sit on the page.",
     },
+    {
+            "slug": "we_are_not_we",
+            "section": "blogs",
+            "title": "We are not we",
+            "author": "M. Mohsin",
+            "date": date(2025, 11, 23),
+            "language": "en",
+            "excerpt": "In the contemporary epoch, the best escape from the absurdity of our existence is to be found in individuality, which is derived from free will. But do we humans actually possess free will? Or do we even have the conscious self to truly contemplate the mere meaning of our existence?",
+        },
 ]

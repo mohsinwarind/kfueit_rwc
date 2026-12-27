@@ -13,11 +13,11 @@ from datetime import date
 EVENTS = [
     {
         "slug": "placeholder-open-mic",
-        "title": "Placeholder Open Mic",
+        "title": "Membership drive opening",
         "date": date(2027, 1, 8),
         "time": "2:00 pm",
         "venue": "Venue to be announced",
-        "summary": "A sample event, showing how an upcoming evening will be listed.",
+        "summary": "Kickstart of our membership drive to increase our incredible community.",
         "gallery": [
             {
                 "image": "events/placeholder-stage.svg",
@@ -28,11 +28,11 @@ EVENTS = [
     },
     {
         "slug": "placeholder-book-fair",
-        "title": "Placeholder Book Fair",
+        "title": "Book Fair",
         "date": date(2027, 1, 27),
         "time": "10:00 am",
         "venue": "Venue to be announced",
-        "summary": "A sample event with a morning start and no photographs yet.",
+        "summary": "Annual book fair, with tens of activites.",
         "gallery": [],
     },
     {
