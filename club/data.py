@@ -62,19 +62,19 @@ ACTIVITIES = [
 # Photo behind the calendar. Until home/tabletalk.jpg exists, the drawing is used.
 CALENDAR_PHOTO = "home/tabletalk.png"
 # CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk-placeholder.svg"
-CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk.png"
+CALENDAR_PHOTO_PLACEHOLDER = "home/tabletalk.svg"
 
 # Everything in events/data.py appears on the calendar by itself. List here only
 # the dates that have no event page, such as TableTalk sessions and deadlines.
 # All of these are placeholders.
 CALENDAR = [
     {
-        "date": date(2026, 12, 30),
+        "date": date(2026, 12, 31),
         "time": "4:00 pm",
         "kind": "TableTalk",
-        "title": "Placeholder TableTalk: year-end session",
+        "title": "Year-end session",
         "venue": "Venue to be announced",
-        "text": "It's a sample entry for now.",
+        "text": "Sorry, it just a placeholder ;) ",
     },
     {
         "date": date(2027, 1, 13),

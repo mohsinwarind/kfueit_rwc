@@ -64,4 +64,9 @@ CABINET = [
         "position": "Secretary to Media & Public Relations",
         "photo": "team/aiman-tehreem.jpg",
     },
+    {
+        "name": "Mazhar Iqbal",
+        "position": "Unidentified yet",
+        "photo": "team/Mazhar.png",
+    },
 ]
