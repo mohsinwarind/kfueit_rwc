@@ -8,7 +8,7 @@ from datetime import date
 # --- Site-wide --------------------------------------------------------------
 
 SITE = {
-    "name": "KFUEIT Readers and Writers Club",
+    "name": "KFUEIT Reader's and Writer's Club",
     "university": "Khwaja Fareed University of Engineering & Information Technology",
     "club_logo": "logos/club.png",
     "university_logo": "logos/university.png",
